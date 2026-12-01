@@ -3,6 +3,7 @@ title: "BST260 Final Project Proposal"
 author: "Weiyi Peng"
 date: "2026-11-18"
 format: html
+bibliography: refs.bib
 ---
 # Vignette 1:
 
