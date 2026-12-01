@@ -21,6 +21,10 @@ The outcome variable is systolic blood presure which is BPSysAve in the dataset,
 
 The analysis will describe associations, not causal effects, because the data are cross-sectional. Other unmeasured factors, such as medication use, may affect the results. The package dataset was adapted for teaching, so findings should be presented as an educational analysis rather than definitive population estimates.
 
+# Motivation 1
+
+Prior research suggests that body weight and physical activity are relevant to blood pressure. A meta-analysis found that weight reduction lowered systolic blood pressure [@Neter2003], and another found that several forms of exercise training lowered resting blood pressure in adults [@Cornelissen2013].
+
 # Vignette 2:
 
 How does the type of water exposure relate to the number of illnesses reported per waterborne disease outbreak in the United States?
@@ -36,3 +40,7 @@ The primary exposure will be water exposure type which is a categorical variable
 # Interpretation and limitation 2:
 
 This will compare number of illnesses per outbreak across water exposure type. This will not be an analysis of individual risk of illness. It should be noted that outbreaks can be missing and not reported, all of which can affect the comparison. Thus the result should not be interpreted as causal effects.
+
+# Motivation 2
+
+CDC surveillance reports outbreaks and associated illness counts by type of water exposure [@Lawinger2023]. Research has also found that the estimated burden of waterborne disease differs across recreational, drinking, and other water exposure routes [@Gerdes2023].
