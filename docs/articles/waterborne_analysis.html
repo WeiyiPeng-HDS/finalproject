@@ -75,7 +75,7 @@
 <p>How does water exposure type relate to the number of reported illnesses per waterborne outbreak in the United States?</p>
 </section><section class="level2"><h2 id="data-and-preparation">Data and preparation<a class="anchor" aria-label="anchor" href="#data-and-preparation"></a>
 </h2>
-<p>CDC outbreak records supplied with the finalproject package were used to answer this question. The package documentation identifies the source as the <a href="https://data.cdc.gov/d/5xkq-dg7x" class="external-link">CDC National Outbreak Reporting System (NORS)</a>. This analysis uses the supplied data snapshot. I restricted the analysis to records with primary transmission mode “Water.” The resulting dataset contains 3,106 outbreak records between 1971 and 2023, with no missing values in year, state, illness count, or exposure category. Records listing multiple exposure types are grouped together, retaining one observation per outbreak record to avoid counting an outbreak more than once.</p>
+<p>CDC outbreak records were used to answer this question. The analysis was restricted to use records with primary transmission mode “Water.” The resulting dataset contains 3106 outbreak records between 1971 and 2023, with no missing values in year, state, illness count, or exposure category. Records listing multiple exposure types are grouped together, retaining one observation per outbreak record to avoid repetitive observations.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
@@ -96,19 +96,16 @@ Attaching package: 'dplyr'</code></pre>
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></span><span class="op">(</span><span class="st">"../data/waterborne.rda"</span><span class="op">)</span></span>
-<span></span>
 <span><span class="va">water</span> <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">waterborne</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">primary_mode</span> <span class="op">==</span> <span class="st">"Water"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
 <span>    year <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span>,</span>
 <span>    state <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/na_if.html" class="external-link">na_if</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">state</span><span class="op">)</span>, <span class="st">""</span><span class="op">)</span>,</span>
 <span>    illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span>,</span>
 <span>    exposure <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span></span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">";"</span>, <span class="va">water_exposure</span><span class="op">)</span>,</span>
 <span>      <span class="st">"Multiple exposure types"</span>,</span>
-<span>      <span class="va">water_exposure</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
+<span>      <span class="va">water_exposure</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h2 id="descriptive-results">Descriptive results<a class="anchor" aria-label="anchor" href="#descriptive-results"></a>
 </h2>
@@ -122,12 +119,9 @@ Attaching package: 'dplyr'</code></pre>
 <span>    mean_illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>,</span>
 <span>    max_illnesses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">illnesses</span><span class="op">)</span>,</span>
 <span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
-<span>    col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Exposure"</span>, <span class="st">"Outbreaks"</span>, <span class="st">"Median illnesses"</span>,</span>
-<span>                  <span class="st">"Mean illnesses"</span>, <span class="st">"Maximum illnesses"</span><span class="op">)</span>,</span>
-<span>    caption <span class="op">=</span> <span class="st">"Reported illnesses per outbreak by water exposure."</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>    col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Exposure"</span>, <span class="st">"Outbreaks"</span>, <span class="st">"Median illnesses"</span>, <span class="st">"Mean illnesses"</span>, <span class="st">"Maximum illnesses"</span><span class="op">)</span>, </span>
+<span>    caption <span class="op">=</span> <span class="st">"Reported illnesses per outbreak by water exposure."</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
 <table class="table caption-top">
 <caption>Reported illnesses per outbreak by water exposure.</caption>
@@ -204,18 +198,181 @@ Attaching package: 'dplyr'</code></pre>
 <span>  <span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
 <div>
-<figure><p><img src="waterborne_analysis_files/figure-html/unnamed-chunk-3-1.png" width="864"></p>
+<figure><p><img src="waterborne_analysis_files/figure-html/unnamed-chunk-3-1.png" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Drinking water outbreaks had a median of 14 reported illnesses, compared with 10 for untreated recreational water and 8 for treated recreational water. Illness counts were strongly skewed: drinking water outbreaks had a mean of approximately 467 illnesses and a maximum of 403,000. The figure uses a logarithmic scale to display this wide range. These comparisons are descriptive and do not adjust for year or location.</p>
+<p>Drinking water outbreaks had a median of 14 reported illnesses, compared with 10 for untreated recreational water and 8 for treated recreational water. Illness counts were strongly skewed with drinking water outbreaks having a mean of approximately 467 illnesses and a maximum of 403000. The figure uses a logarithmic scale to display this wide range. These comparisons are descriptive and did not adjust for year or location.</p>
 </section><section class="level2"><h2 id="statistical-analysis">Statistical analysis<a class="anchor" aria-label="anchor" href="#statistical-analysis"></a>
 </h2>
-<p>To be completed.</p>
-</section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
+<section class="level3"><h3 id="methods">Methods<a class="anchor" aria-label="anchor" href="#methods"></a>
+</h3>
+<p>Geographic regions were assigned using built-in state-to-region mapping in R. 25 records from locations outside this mapping or involving multiple states were excluded while they were retained in the descriptive results. The adjusted analysis included 3081 outbreak records. Drinking water was the reference exposure category. Models included geographic region, and year as a continuous variable.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">water</span> <span class="op">=</span> <span class="va">water</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">state.region</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">state</span>, <span class="va">state.name</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    region <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/if_else.html" class="external-link">if_else</a></span><span class="op">(</span><span class="va">state</span> <span class="op">==</span> <span class="st">"District of Columbia"</span>,<span class="st">"South"</span>, <span class="va">region</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">water_model</span> <span class="op">=</span> <span class="va">water</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    exposure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/relevel.html" class="external-link">relevel</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">exposure</span><span class="op">)</span>, ref <span class="op">=</span> <span class="st">"Drinking water"</span><span class="op">)</span>,</span>
+<span>    region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>An initial Poisson model showed substantial overdispersion, with a Pearson dispersion statistic of approximately 33358. Therefore a negative binomial model was fitted, allowing the conditional variance to exceed the conditional mean.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">poisson_model</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm</a></span><span class="op">(</span></span>
+<span>  <span class="va">illnesses</span> <span class="op">~</span> <span class="va">exposure</span> <span class="op">+</span> <span class="va">year</span> <span class="op">+</span> <span class="va">region</span>,</span>
+<span>  family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html" class="external-link">poisson</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">water_model</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dispersion</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals</a></span><span class="op">(</span><span class="va">poisson_model</span>, type <span class="op">=</span> <span class="st">"pearson"</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/df.residual.html" class="external-link">df.residual</a></span><span class="op">(</span><span class="va">poisson_model</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">nb_model</span> <span class="op">=</span> <span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html" class="external-link">glm.nb</a></span><span class="op">(</span></span>
+<span>  <span class="va">illnesses</span> <span class="op">~</span> <span class="va">exposure</span> <span class="op">+</span> <span class="va">year</span> <span class="op">+</span> <span class="va">region</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">water_model</span>,</span>
+<span>  control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.control.html" class="external-link">glm.control</a></span><span class="op">(</span>maxit <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="level3"><h3 id="sensitivity-analysis">Sensitivity analysis<a class="anchor" aria-label="anchor" href="#sensitivity-analysis"></a>
+</h3>
+<p>To assess the influence of the largest outbreak which are potential outliers, I refitted the negative binomial model after excluding the record with 403000 reported illnesses. The full dataset was retained for the main analysis.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">nb_sensitivity</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html" class="external-link">update</a></span><span class="op">(</span></span>
+<span>  <span class="va">nb_model</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">water_model</span><span class="op">[</span><span class="op">-</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">water_model</span><span class="op">$</span><span class="va">illnesses</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="level3"><h3 id="adjusted-results">Adjusted results<a class="anchor" aria-label="anchor" href="#adjusted-results"></a>
+</h3>
+<p>The adjusted results are shown below. Exponential exposure coefficients represent ratios of expected reported illnesses per outbreak, comparing each exposure category with drinking water at the same year and region. Values below 1 indicate a lower expected outbreak illness count. 95% Wald confidence intervals are also reported.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">exposure_results</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">model</span>, <span class="va">label</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">b</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">b</span> <span class="op">=</span> <span class="va">b</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^exposure"</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">b</span><span class="op">)</span><span class="op">)</span>, , drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>    analysis <span class="op">=</span> <span class="va">label</span>,</span>
+<span>    exposure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">sub</a></span><span class="op">(</span><span class="st">"^exposure"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">b</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    ratio <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">b</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    lower <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">b</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">b</span><span class="op">[</span>, <span class="st">"Std. Error"</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    upper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">b</span><span class="op">[</span>, <span class="st">"Estimate"</span><span class="op">]</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="va">b</span><span class="op">[</span>, <span class="st">"Std. Error"</span><span class="op">]</span><span class="op">)</span>,</span>
+<span>    row.names <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">exposure_results</span><span class="op">(</span><span class="va">nb_model</span>, <span class="st">"Main analysis"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">exposure_results</span><span class="op">(</span><span class="va">nb_sensitivity</span>, <span class="st">"Excluding outliers"</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>    digits <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>    col.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>      <span class="st">"Analysis"</span>, <span class="st">"Exposure"</span>, <span class="st">"Mean count ratio"</span>,</span>
+<span>      <span class="st">"95% CI lower"</span>, <span class="st">"95% CI upper"</span></span>
+<span>    <span class="op">)</span>, caption <span class="op">=</span> <span class="st">"Adjusted comparisons with drinking water."</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<table class="table caption-top">
+<caption>Adjusted comparisons with drinking water.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 34%">
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Analysis</th>
+<th style="text-align: left;">Exposure</th>
+<th style="text-align: right;">Mean count ratio</th>
+<th style="text-align: right;">95% CI lower</th>
+<th style="text-align: right;">95% CI upper</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Main analysis</td>
+<td style="text-align: left;">Multiple exposure types</td>
+<td style="text-align: right;">0.113</td>
+<td style="text-align: right;">0.060</td>
+<td style="text-align: right;">0.210</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Main analysis</td>
+<td style="text-align: left;">Other/Environmental water</td>
+<td style="text-align: right;">0.197</td>
+<td style="text-align: right;">0.151</td>
+<td style="text-align: right;">0.255</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Main analysis</td>
+<td style="text-align: left;">Recreational water – treated</td>
+<td style="text-align: right;">0.455</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.525</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Main analysis</td>
+<td style="text-align: left;">Recreational water – untreated</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">0.322</td>
+<td style="text-align: right;">0.481</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Main analysis</td>
+<td style="text-align: left;">Undetermined water</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: right;">0.166</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Excluding outliers</td>
+<td style="text-align: left;">Multiple exposure types</td>
+<td style="text-align: right;">0.217</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.379</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Excluding outliers</td>
+<td style="text-align: left;">Other/Environmental water</td>
+<td style="text-align: right;">0.449</td>
+<td style="text-align: right;">0.357</td>
+<td style="text-align: right;">0.565</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Excluding outliers</td>
+<td style="text-align: left;">Recreational water – treated</td>
+<td style="text-align: right;">1.005</td>
+<td style="text-align: right;">0.886</td>
+<td style="text-align: right;">1.139</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Excluding outliers</td>
+<td style="text-align: left;">Recreational water – untreated</td>
+<td style="text-align: right;">1.013</td>
+<td style="text-align: right;">0.850</td>
+<td style="text-align: right;">1.207</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Excluding outliers</td>
+<td style="text-align: left;">Undetermined water</td>
+<td style="text-align: right;">0.221</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">0.279</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>In the main analysis, the adjusted mean illness-count ratio was 0.455 (95% CI: 0.395-0.525) for treated recreational water and 0.394 (95% CI: 0.322-0.481) for untreated recreational water, compared with drinking water. After excluding the largest outbreak, these ratios changed to 1.005 (95% CI: 0.886-1.139) and 1.013 (95% CI: 0.850-1.207), with both intervals now included 1.</p>
+<p>After excluding the largest outbreak, neither treated nor untreated recreational water showed a statistically significant difference in expected reported illnesses per outbreak compared with drinking water. The substantial changes in the estimates indicate that the main comparisons were strongly influenced by a single outbreak. These sensitivity results do not establish that outbreak sizes are equivalent across exposure categories.</p>
+</section></section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
 </h2>
-<p>These data describe reported outbreaks and cannot estimate an individual’s risk of illness. Differences between exposure categories may also reflect reporting practices, time period, location, and pathogens.</p>
+<p>These data describe reported outbreak sizes rather than individual illness risk and may be affected by underreporting and surveillance differences. Models adjusted for year and region but omitted factors such as pathogens and outbreak settings, assumed a linear year trend on the log mean scale and independent records, and were sensitive to one exceptionally large outbreak. Confidence intervals do not capture uncertainty about these modeling choices, and the findings should not be interpreted as causal.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
