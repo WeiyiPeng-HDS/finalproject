@@ -37,3 +37,5 @@ ggplot(water, aes(
     x = "Illnesses per outbreak (log scale)",
     y = NULL
   ) + theme_minimal()
+
+)
