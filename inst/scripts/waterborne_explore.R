@@ -38,4 +38,3 @@ ggplot(water, aes(
     y = NULL
   ) + theme_minimal()
 
-)
