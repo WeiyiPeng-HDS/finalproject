@@ -10,7 +10,7 @@ Description: Contains public health datasets for a BST260 project.
 Depends: R (>= 4.5.0)
 Imports: utils
 Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, dplyr, ggplot2, NHANES, MASS
-License: Artistic-2.0
+License: MIT + file LICENSE
 VignetteBuilder: quarto
 Encoding: UTF-8
 URL: https://weiyipeng-hds.github.io/finalproject/, https://github.com/WeiyiPeng-HDS/finalproject
