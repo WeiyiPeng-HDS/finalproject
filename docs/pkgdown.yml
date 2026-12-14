@@ -3,10 +3,11 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   instructions: instructions.html
+  NHANES analysis: NHANES analysis.html
   proposal: proposal.html
   stubs: stubs.html
   waterborne_analysis: waterborne_analysis.html
-last_built: 2026-12-11T21:21Z
+last_built: 2026-12-14T00:45Z
 urls:
   reference: https://weiyipeng-hds.github.io/finalproject/reference
   article: https://weiyipeng-hds.github.io/finalproject/articles

@@ -36,9 +36,10 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
+    <li><a class="dropdown-item" href="articles/NHANES%20analysis.html">Nhanes Analysis</a></li>
     <li><a class="dropdown-item" href="articles/proposal.html">BST260 Final Project Proposal</a></li>
     <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/waterborne_analysis.html">Water Exposure and Reported Outbreak Size</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne_analysis.html">Waterborne Analysis</a></li>
   </ul>
 </li>
       </ul>
@@ -57,14 +58,37 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Weiyi Peng’s BST260 final project explores two public health datasets.</p>
+<p>Weiyi Peng’s BST260 final project examines patterns in two public health datasets using descriptive statistics, visualizations, regression models, and sensitivity analyses.</p>
+<div class="section level2">
+<h2 id="analyses">Analyses<a class="anchor" aria-label="anchor" href="#analyses"></a>
+</h2>
+<ul>
+<li><p><a href="https://weiyipeng-hds.github.io/finalproject/articles/waterborne_analysis.html">Waterborne outbreak analysis</a>: examines reported illnesses per outbreak across water exposure types using CDC records from 1971–2023. Negative binomial models adjust for year and region, with a sensitivity analysis assessing the influence of the largest outbreak.</p></li>
+<li><p><a href="https://weiyipeng-hds.github.io/finalproject/articles/NHANES%20analysis.html">NHANES blood pressure analysis</a>: examines associations of systolic blood pressure with BMI, age, and physical activity among adults aged 20 or older. Linear regression models include curved relationships, interactions, adjustment variables, and an influential-record sensitivity analysis.</p></li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="repository-structure">Repository structure<a class="anchor" aria-label="anchor" href="#repository-structure"></a>
+</h2>
 <ul>
 <li>
-<a href="https://weiyipeng-hds.github.io/finalproject/articles/waterborne_analysis.html">Waterborne outbreak analysis</a>: descriptive comparisons of reported outbreak size by water exposure type, using CDC records from 1971–2023. Statistical modeling is in progress.</li>
-<li>NHANES blood pressure analysis: planned analysis of systolic blood pressure, BMI, age, and physical activity among adults.</li>
+<code>vignettes/</code>: Quarto analysis documents.</li>
+<li>
+<code>data/</code>: datasets included in the R package.</li>
+<li>
+<code>inst/scripts/</code>: supporting exploration scripts.</li>
+<li>
+<code>docs/</code>: generated GitHub Pages website.</li>
 </ul>
-<p>See the <a href="https://weiyipeng-hds.github.io/finalproject/articles/proposal.html">project proposal</a> for the research questions and planned methods.</p>
-<p>This repository contains the R package, analysis source files in <code>vignettes/</code>, and the generated website in <code>docs/</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="build-the-website">Build the website<a class="anchor" aria-label="anchor" href="#build-the-website"></a>
+</h2>
+<p>From the project directory, run:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>The published website is available at <a href="https://weiyipeng-hds.github.io/finalproject/">weiyipeng-hds.github.io/finalproject</a>.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>

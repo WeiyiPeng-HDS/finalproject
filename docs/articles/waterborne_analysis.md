@@ -1,4 +1,4 @@
-# Water Exposure and Reported Outbreak Size
+# Waterborne Analysis
 
 ## Research question
 

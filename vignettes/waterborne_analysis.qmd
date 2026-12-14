@@ -1,9 +1,7 @@
 ---
-title: "Water Exposure and Reported Outbreak Size"
+title: "Waterborne Analysis"
 author: "Weiyi Peng"
 format: html
-execute:
-  message: false
 ---
 
 ## Research question
