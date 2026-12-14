@@ -1,5 +1,7 @@
 # BST260 Final Project Proposal
 
+To: BST260 Teaching Team, Fall 2026
+
 ## Vignette 1:
 
 What are some potential factors associated with systolic blood presures
